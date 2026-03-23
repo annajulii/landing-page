@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <title>Portfolio - Anna Julia Soares</title>
+        <!-- Required meta tags -->
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, shrink-to-fit=no"
+        />
+
+        <style>
+            :root {
+                --bg: #ffeef7;
+                --surface: #ffffff;
+                --text: #3f1a3a;
+                --muted: #8f728f;
+                --primary: #f47eb4;
+                --primary-dark: #d93b8f;
+                --border: #f0c4d9;
+                --radius: 14px;
+                --shadow-soft: 0 12px 24px rgba(192, 92, 130, 0.16);
+                --shadow-light: 0 6px 16px rgba(169, 69, 110, 0.1);
+            }
+
+            * {
+                box-sizing: border-box;
+                transition: all 0.2s ease;
+            }
+
+            body {
+                margin: 0;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background: 
+                    radial-gradient(circle at 20% 20%, rgba(244, 174, 213, 0.35), transparent 42%),
+                    radial-gradient(circle at 80% 25%, rgba(255, 232, 243, 0.45), transparent 35%),
+                    var(--bg);
+                color: var(--text);
+                overflow-x: hidden;
+            }
+
+            main::before {
+                content: '';
+                position: absolute;
+                left: 5%;
+                top: 80px;
+                width: 64px;
+                height: 64px;
+                border-radius: 50%;
+                background: rgba(244, 152, 196, 0.18);
+                box-shadow: 0 0 0 32px rgba(244, 152, 196, 0.08);
+                z-index: 1;
+                pointer-events: none;
+            }
+
+            .decorative-line {
+                width: 80px;
+                height: 4px;
+                border-radius: 999px;
+                background: linear-gradient(90deg, #f47eb4, #f8b8d7);
+                margin: 0.35rem 0 1.1rem 0;
+            }
+
+            header {
+                background: linear-gradient(120deg, #f7a1d1, #f9c8e7);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+                padding: 1rem 1.5rem;
+                position: sticky;
+                top: 0;
+                z-index: 10;
+                box-shadow: var(--shadow-light);
+            }
+
+            header::after {
+                content: '';
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: -1px;
+                height: 8px;
+                background: linear-gradient(90deg, rgba(244, 126, 179, 0.6), rgba(244, 126, 179, 0.2), rgba(244, 126, 179, 0.6));
+            }
+
+            .nav {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                display: flex;
+                justify-content: flex-end;
+                gap: 0.75rem;
+            }
+
+            .nav-item a {
+                font-weight: 600;
+                color: var(--primary);
+                text-decoration: none;
+                padding: 0.5rem 0.75rem;
+                border-radius: 0.5rem;
+                transition: 0.2s ease;
+            }
+
+            .nav-item a:hover,
+            .nav-item a:focus {
+                background: rgba(244, 126, 179, 0.2);
+            }
+
+            .nav-item a.active {
+                color: #fff;
+                background: var(--primary);
+                box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+            }
+
+            .nav-item a.disabled {
+                color: var(--muted);
+                pointer-events: none;
+                opacity: 0.6;
+            }
+
+            main {
+                max-width: 920px;
+                margin: 2rem auto;
+                padding: 0 1rem;
+            }
+
+            .card {
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                padding: 1.15rem;
+                margin-bottom: 1.3rem;
+                box-shadow: var(--shadow-soft);
+                border-top: 4px solid var(--primary);
+                overflow: hidden;
+            }
+
+            .card:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 14px 32px rgba(34, 83, 162, 0.14);
+            }
+
+            .about-header,
+            .projects-header {
+                font-size: 1rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                margin-bottom: 0.75rem;
+                color: var(--muted);
+                position: relative;
+            }
+
+            .about-header::after,
+            .projects-header::after {
+                content: '';
+                position: absolute;
+                left: 0;
+                bottom: -0.35rem;
+                width: 56px;
+                height: 4px;
+                border-radius: 99px;
+                background: linear-gradient(90deg, #f47eb4, #f8b8d7);
+            }
+
+            .about-header em {
+                font-style: normal;
+                color: var(--primary);
+            }
+
+            .about-content,
+            .projects-content {
+                line-height: 1.6;
+                color: #333;
+            }
+
+            .about-profile {
+                display: flex;
+                gap: 1rem;
+                align-items: center;
+                margin-bottom: 0.75rem;
+            }
+
+            .about-profile img {
+                width: 120px;
+                height: 120px;
+                object-fit: cover;
+                border-radius: 14px;
+                border: 1px solid var(--border);
+            }
+
+            .projects-list {
+                margin: 0;
+                padding: 0;
+                list-style: none;
+                display: grid;
+                gap: 0.75rem;
+            }
+
+            .projects-list li {
+                background: linear-gradient(135deg, #eff6ff, #ffffff);
+                border: 1px solid rgba(37, 99, 235, 0.25);
+                border-radius: 0.55rem;
+                padding: 0.75rem 0.95rem;
+                font-weight: 600;
+                color: #1e40af;
+                box-shadow: 0 2px 8px rgba(99, 102, 241, 0.08);
+            }
+
+            .projects-list li:hover {
+                transform: translateX(4px);
+                background: linear-gradient(135deg, #dbeafe, #eff6ff);
+            }
+
+            h5 {
+                margin-bottom: 1rem;
+                color: var(--text);
+            }
+
+            form {
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                padding: 1.25rem;
+            }
+
+            .form-group {
+                margin-bottom: 1rem;
+            }
+
+            label {
+                font-weight: 600;
+                display: block;
+                margin-bottom: 0.35rem;
+            }
+
+            .form-control, .form-check-input {
+                width: 100%;
+                padding: 0.65rem 0.75rem;
+                border: 1px solid var(--border);
+                border-radius: 0.5rem;
+                font-family: inherit;
+                font-size: 0.95rem;
+            }
+
+            .form-check {
+                display: flex;
+                align-items: center;
+                gap: 0.65rem;
+            }
+
+            .form-text {
+                font-size: 0.85rem;
+                color: var(--muted);
+                margin-top: 0.25rem;
+            }
+
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.35rem;
+                border: 1px solid transparent;
+                border-radius: 0.5rem;
+                padding: 0.65rem 1.1rem;
+                font-size: 1rem;
+                color: #fff;
+                background: var(--primary);
+                cursor: pointer;
+                transition: background 0.2s ease;
+                text-decoration: none;
+            }
+
+            .btn:hover,
+            .btn:focus {
+                background-color: var(--primary-dark);
+            }
+
+            footer {
+                margin-top: 1.5rem;
+                padding: 1rem;
+                background: #fff;
+                border-top: 1px solid var(--border);
+            }
+
+            footer .footer-nav {
+                display: flex;
+                justify-content: center;
+                gap: 1rem;
+                flex-wrap: wrap;
+                margin: 0;
+                padding: 0;
+                list-style: none;
+            }
+
+            footer .footer-nav a {
+                color: var(--muted);
+                text-decoration: none;
+                font-size: 0.95rem;
+                transition: color 0.2s ease;
+            }
+
+            footer .footer-nav a:hover {
+                color: var(--text);
+            }
+
+            @media (max-width: 768px) {
+                header {
+                    padding: 0.75rem;
+                }
+
+                .nav {
+                    justify-content: center;
+                    flex-wrap: wrap;
+                }
+
+                main {
+                    margin: 1rem auto;
+                    padding: 0 0.75rem;
+                }
+
+                .about-profile {
+                    flex-direction: column;
+                    text-align: center;
+                }
+
+                .about-profile img {
+                    margin-bottom: 0.5rem;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <header>
+            <ul class="nav">
+                <li class="nav-item"><a class="nav-link active" href="#">Ativo</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Sobre</a></li>
+            </ul>
+        </header>
+
+        <main>
+            <section class="card">
+                <div class="about-header">Sobre mim</div>
+                <div class="about-profile">
+                    <img src="WhatsApp Image 2026-03-16 at 11.19.59.jpeg" alt="Minha Foto" loading="lazy" />
+                    <div class="about-content">
+                        <p><strong>Olá, sou Anna Julia Soares.</strong> Atualmente estou com 17 anos,mas faço aniversário de 31 desse mes já.Este ano começei meu curso de Eng. de software na faculdade Católica.</p>
+                       <p> Fiz 9 anos de ingês na escola KNN idiomas,tenho 1 ano e 8 meses de curso técnico de Desenvolvimento de sistemas pelo SENAI sul,e me formei no ensino médio na escola Celso Ramos</p>
+                        <p>No final do ensino médio eu ainda não tinha total certeza de que escolheria este curso,mas escolher ele tem sido a melhor decisão até agora.Por enquanto estou me interessando bastante pelas matérias,e também estou gostando bastante da turma em si e dos professores também.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="projects-header">Projetos</div>
+                <ul class="projects-list">
+                    <li>Projeto Excelente</li>
+                    <li>Projeto Bom</li>
+                    <li>Projeto Mediano</li>
+                </ul>
+            </section>
+
+            <section>
+                <h5>Contato</h5>
+                <form>
+                    <div class="form-group">
+                        <label for="exampleInputEmail1">Endereço de email</label>
+                        <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Seu email">
+                        <small id="emailHelp" class="form-text">Nunca vamos compartilhar seu email com ninguém.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="exampleInputPassword1">Senha</label>
+                        <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Senha">
+                    </div>
+                    <div class="form-group form-check">
+                        <input type="checkbox" class="form-check-input" id="exampleCheck1">
+                        <label class="form-check-label" for="exampleCheck1">Clique em mim</label>
+                    </div>
+                    <button type="submit" class="btn">Enviar</button>
+                </form>
+            </section>
+        </main>
+
+        <footer>
+            <ul class="footer-nav">
+                <li><a href="#">© 2026 Anna Julia Soares. Todos os direitos reservados.</a></li>
+            </ul>
+        </footer>
+    </body>
+</html>
